@@ -21,5 +21,3 @@ Before starting, please check the [System Requirements].
 * [A very simple 'code first' example](http://youtu.be/dY_ctPdCMRA) _Sorry, since the release of v1.0.0, this video is out of date in terms of how the Code First configuration is specified in the Run class. Please refer to the Developer Manual. We will update the videos soon._
 *  [A more complex example using the AdventureWorks database](http://youtu.be/bR6Z4pCaEN0)
 There is also a comprehensive Application Developer Manual (from the Downloads tab).
-
-[Subscribe to our mailing list](http://nakedobjects.list-manage.com/subscribe?u=ccb4176059a210eac65fa4e62&id=a7ee918f46) to receive updates.
