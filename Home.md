@@ -12,10 +12,7 @@ Follow these steps to write your first ultra-simple Naked Objects application, f
 
 1. Using Visual Studio 2013 (Express version is fine) create a new ASP.NET Web Application project called, say, MyWebApp, using the MVC template.
 2.	Install the NuGet Package NakedObjects.Mvc-FileTemplates, selecting Yes To All when asked if you wish to overwrite existing files.
-3.	In the Models folder add a new class Customer as follows. Note that:
-•	All properties in a Naked Objects application must be virtual.
-•	[Hidden] specifies that this property is not for display on the user interface.
-•	[Title] specifes that the value of the property should be displayed in the Tab.
+3.	In the Models folder add a new class Customer as follows. Note that all properties in a Naked Objects application must be virtual. ([Hidden] specifies that this property is not for display on the user interface and [Title] specifes that the value of the property should be displayed in the Tab.)
 
     public class Customer {   
       [Hidden]        
@@ -33,15 +30,16 @@ using System.Data.Entity;
     }
 
 5.	In the App_Start folder find the RunWeb class and edit two members as follows. First, the MenuServices property which defines the services to be shown on the main menu. (NakedObjects.Services.SimpleRepository is a ready-made class for early-stage prototyping only.)
-protected override IServicesInstaller MenuServices {
-    get {
+
+    protected override IServicesInstaller MenuServices {
+      get {
         return new ServicesInstaller(
           new SimpleRepository<Customer>());
     }
-}
+
 Second, the Persistor property, in which we need to specify the DbContext(s) that it needs to inspect:
-protected override IObjectPersistorInstaller Persistor
-{
+
+protected override IObjectPersistorInstaller Persistor {
     get
     {
 	 var installer = new EntityPersistorInstaller();
@@ -49,5 +47,6 @@ protected override IObjectPersistorInstaller Persistor
         return installer;
     }
 }
-6.	Run the project.  Using the actions on the Customers menu, try creating and retrieving Customer objects.
+
+Run the project.  Using the actions on the Customers menu, try creating and retrieving Customer objects.
 
