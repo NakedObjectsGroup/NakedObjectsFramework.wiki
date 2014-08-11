@@ -8,16 +8,46 @@ Naked Objects MVC builds upon the core framework to create a complete web-based 
 This also builds upon the core framework to create a complete RESTful API to your domain model that conforms to the [Restful Objects specification](http://restfulobjects.org). There are already a number of frameworks for creating both beskpoke and generic user interfaces to run against any Restful Objects API.  We particularly recommend [Spiro](https://github.com/NakedObjectsGroup/spiro/wiki) (Single Page Interface for Restful Objects), if only because it is authored by the same team as Naked Objects and Restful Objects for .NET
 
 ## Getting started
-Unless you specifically want to build or modify the framework, we recommend that you install the framework using [NuGet](http://nuget.codeplex.com/) - search the Official NuGet Package Source for 'NakedObjects'. The following links show you which of the packages to use where, and how to get started.
+Follow these steps to write your first ultra-simple Naked Objects application, featuring one simple domain class only:
 
-Before starting, please check the [System Requirements].
+1. Using Visual Studio 2013 (Express version is fine) create a new ASP.NET Web Application project called, say, MyWebApp, using the MVC template.
+2.	Install the NuGet Package NakedObjects.Mvc-FileTemplates, selecting Yes To All when asked if you wish to overwrite existing files.
+3.	In the Models folder add a new class Customer as follows. Note that:
+•	All properties in a Naked Objects application must be virtual.
+•	[Hidden] specifies that this property is not for display on the user interface.
+•	[Title] specifes that the value of the property should be displayed in the Tab.
 
-### Naked Objects MVC:
-* *Installing and Running the Sample application*. [Download the complete AdventureWorks Sample Application solution (from the Downloads tab).
-* *Developing an application (from scratch) with Naked Objects, using the 'Code First' approach*. Watch the [video](http://youtu.be/VWE75KZ0xzU) or download and run the Code First Example solution (from the Downloads tab).
-* *Customising the default User Interface* [video](http://youtu.be/uoWN9W8RtMc)
+    public class Customer {   
+      [Hidden]        
+      public virtual int Id { get; set; } 
+    
+      [Title]
+      public virtual string Name { get; set; }        
+    }
 
-### Restful Objects:
-* [A very simple 'code first' example](http://youtu.be/dY_ctPdCMRA) _Sorry, since the release of v1.0.0, this video is out of date in terms of how the Code First configuration is specified in the Run class. Please refer to the Developer Manual. We will update the videos soon._
-*  [A more complex example using the AdventureWorks database](http://youtu.be/bR6Z4pCaEN0)
-There is also a comprehensive Application Developer Manual (from the Downloads tab).
+4.	Create a DbContext object as follows. (This is standard Entity Framework Code First coding.)
+using System.Data.Entity;
+
+    public class MyDbContext : DbContext {
+      public DbSet<Customer> Customers { get; set; }
+    }
+
+5.	In the App_Start folder find the RunWeb class and edit two members as follows. First, the MenuServices property which defines the services to be shown on the main menu. (NakedObjects.Services.SimpleRepository is a ready-made class for early-stage prototyping only.)
+protected override IServicesInstaller MenuServices {
+    get {
+        return new ServicesInstaller(
+          new SimpleRepository<Customer>());
+    }
+}
+Second, the Persistor property, in which we need to specify the DbContext(s) that it needs to inspect:
+protected override IObjectPersistorInstaller Persistor
+{
+    get
+    {
+	 var installer = new EntityPersistorInstaller();
+	 installer.UsingCodeFirstContext(() => new MyDbContext());
+        return installer;
+    }
+}
+6.	Run the project.  Using the actions on the Customers menu, try creating and retrieving Customer objects.
+
