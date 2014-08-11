@@ -50,3 +50,4 @@ protected override IObjectPersistorInstaller Persistor {
 
 Run the project.  Using the actions on the Customers menu, try creating and retrieving Customer objects.
 
+There is a comprehensive Developer Manual as a Word doc in the source code under: Documentation
