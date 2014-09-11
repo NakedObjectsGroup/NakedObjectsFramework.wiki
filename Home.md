@@ -1,5 +1,5 @@
 # The Naked Objects Framework
-Naked Objects is a .NET framework that takes a domain object model, written as POCOs but following a few very simple conventions, and dynamically creates one or more complete interfaces for it, using reflection (not 'code generation' or 'scaffolding'). It is highly effective in support of **Domain-Driven Design**, **OO Modelling**, and/or **Agile Development**. Persistence is handled by Microsoft's Entity Framework  -  or you may write your own custom persistor.
+Naked Objects is a .NET framework that implements the ['naked objects pattern'](http://en.wikipedia.org/wiki/Naked_objects). It takes a domain object model, written as POCOs but following a few very simple conventions, and dynamically creates one or more complete interfaces for it, using reflection (not 'code generation' or 'scaffolding'). It is highly effective in support of **Domain-Driven Design**, **OO Modelling**, and/or **Agile Development**. Persistence is handled by Microsoft's Entity Framework.
 
 ## Naked Objects MVC
 Naked Objects MVC builds upon the core framework to create a complete web-based user interface, using *ASP.NET MVC*. The generic user interface may be customised via the .CSS, by adding custom views, or custom controllers, as needed.
