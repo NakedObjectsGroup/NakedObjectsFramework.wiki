@@ -5,7 +5,7 @@ Naked Objects is a .NET framework that implements the ['naked objects pattern'](
 Naked Objects MVC builds upon the core framework to create a complete web-based user interface, using *ASP.NET MVC*. The generic user interface may be customised via the .CSS, by adding custom views, or custom controllers, as needed.
 
 ## Restful Objects for .NET
-This also builds upon the core framework to create a complete RESTful API to your domain model that conforms to the [Restful Objects specification](http://restfulobjects.org). There are already a number of frameworks for creating both beskpoke and generic user interfaces to run against any Restful Objects API.  We particularly recommend [Spiro](https://github.com/NakedObjectsGroup/spiro/wiki) (Single Page Interface for Restful Objects), if only because it is authored by the same team as Naked Objects and Restful Objects for .NET
+This also builds upon the core framework to create a complete RESTful API to your domain model that conforms to the [Restful Objects specification](http://restfulobjects.org). There are already a number of frameworks for creating both beskpoke and generic user interfaces to run against any Restful Objects API.  We particularly recommend [Spiro](https://github.com/SpiroLibraries) (Single Page Interface for Restful Objects).
 
 ## Getting started
 There is a comprehensive Developer Manual for the Naked Objects Framework, download it as a .docx from [here](https://github.com/NakedObjectsGroup/NakedObjectsFramework/blob/master/Documentation/DeveloperManual.docx?raw=true).
